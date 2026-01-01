@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap');
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at bottom, #1a1a2e 0%, #000000 100%);
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            cursor: crosshair;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        /* --- LANDING SCREEN (The Button) --- */
+        #landing-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .open-btn {
+            padding: 20px 50px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: white;
+            background: linear-gradient(45deg, #ff0040, #ff00d9);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 217, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: pulse 2s infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(255, 0, 217, 0.8);
+        }
+
+        /* --- MAIN CONTENT (Hidden initially) --- */
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            z-index: 10;
+            text-align: center;
+            width: 90%;
+            max-width: 800px;
+            opacity: 0; /* Hidden */
+            pointer-events: none;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Visible State Class */
+        .container.visible {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Glassmorphism Effect */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Big Rainbow Year */
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 8rem;
+            margin: 0;
+            line-height: 1;
+            background: linear-gradient(
+                45deg, #ff0000, #ff7300, #fffb00, #48ff00, 
+                #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000
+            );
+            background-size: 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 10s linear infinite;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #fff;
+            font-size: 3rem;
+            margin: 10px 0 30px 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #ff00de;
+        }
+
+        p {
+            color: #fff;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .credit {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            font-family: 'Quicksand', sans-serif;
+            letter-spacing: 1px;
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 2s;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 217, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 0, 217, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 217, 0.5); }
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 5rem; }
+            h2 { font-size: 2rem; }
+            .card { padding: 20px; }
+            p { font-size: 0.95rem; }
+            .open-btn { font-size: 1.5rem; padding: 15px 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div id="landing-screen">
+        <button class="open-btn" onclick="openSurprise()">✨ OPEN 2026 ✨</button>
+    </div>
+
+    <div class="container" id="main-content">
+        <div class="card">
+            <h1>2026</h1>
+            <h2>Happy New Year</h2>
+            <p>
+                As this New Year begins, I wish peace, growth, and happiness for everyone. May we learn from the past, stay kind in the present, and move forward with hope. Let this year bring stronger bonds, new opportunities, and reasons to smile every day. Happy New Year to all—may it be simple, meaningful, and full of good moments. ✨
+            </p>
+            <div class="credit">Created by Ayushman Ghosal</div>
+        </div>
+    </div>
+
+    <div class="click-hint" id="hint">CLICK ANYWHERE TO CELEBRATE</div>
+
+    <script>
+        // --- INTERACTION LOGIC ---
+        function openSurprise() {
+            const landing = document.getElementById('landing-screen');
+            const main = document.getElementById('main-content');
+            const hint = document.getElementById('hint');
+
+            // 1. Hide Button Screen
+            landing.style.opacity = '0';
+            landing.style.pointerEvents = 'none';
+
+            // 2. Show Main Content
+            setTimeout(() => {
+                main.classList.add('visible');
+                hint.style.opacity = '1';
+                
+                // 3. Launch "Big Bang" fireworks
+                launchBigBang();
+                
+                // 4. Start automatic loop
+                startFireworkLoop();
+            }, 500);
+        }
+
+        // --- FIREWORKS ENGINE ---
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        
+        canvas.width = width;
+        canvas.height = height;
+
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        });
+
+        const colors = ['#ff0040', '#ff00d9', '#5100ff', '#00ccff', '#00ff66', '#eeff00', '#ff8800'];
+        let fireworks = [];
+        let autoLoopStarted = false;
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 5 + 1;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.005;
+                this.gravity = 0.05;
+            }
+            update() {
+                this.vx *= 0.96;
+                this.vy *= 0.96;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        class Firework {
+            constructor(targetX, targetY, isInstant = false) {
+                this.x = width / 2;
+                this.y = height;
+                this.targetX = targetX;
+                this.targetY = targetY;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                if (isInstant) {
+                    this.x = targetX;
+                    this.y = targetY;
+                    this.exploded = true;
+                    this.particles = [];
+                    this.explode();
+                } else {
+                    this.speed = 2;
+                    this.angle = Math.atan2(targetY - height, targetX - (width / 2));
+                    this.vx = Math.cos(this.angle) * 14; 
+                    this.vy = Math.sin(this.angle) * 14;
+                    this.exploded = false;
+                    this.particles = [];
+                }
+            }
+
+            update() {
+                if (!this.exploded) {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += 0.15; 
+                    if (this.vy >= 0 || this.y <= this.targetY) {
+                        this.explode();
+                    }
+                }
+                for (let i = this.particles.length - 1; i >= 0; i--) {
+                    this.particles[i].update();
+                    if (this.particles[i].alpha <= 0) {
+                        this.particles.splice(i, 1);
+                    }
+                }
+            }
+
+            explode() {
+                this.exploded = true;
+                for (let i = 0; i < 80; i++) {
+                    this.particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+
+            draw() {
+                if (!this.exploded) {
+                    ctx.globalAlpha = 1;
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                this.particles.forEach(p => p.draw());
+            }
+        }
+
+        function launchBigBang() {
+            // Simultaneous explosion
+            for(let i=0; i<5; i++) {
+                setTimeout(() => {
+                    fireworks.push(new Firework(width * 0.2 + Math.random() * width * 0.6, height * 0.2 + Math.random() * height * 0.4));
+                }, i * 200);
+            }
+        }
+
+        function startFireworkLoop() {
+            if(autoLoopStarted) return;
+            autoLoopStarted = true;
+            
+            // Animation Loop
+            function loop() {
+                ctx.globalAlpha = 0.2;
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(0, 0, width, height);
+                
+                for (let i = fireworks.length - 1; i >= 0; i--) {
+                    fireworks[i].update();
+                    fireworks[i].draw();
+                    if (fireworks[i].exploded && fireworks[i].particles.length === 0) {
+                        fireworks.splice(i, 1);
+                    }
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+
+            // Auto launcher
+            setInterval(() => {
+                const x = Math.random() * width;
+                const y = Math.random() * (height / 2);
+                fireworks.push(new Firework(x, y));
+            }, 1000);
+        }
+
+        // Click to launch
+        window.addEventListener('mousedown', (e) => {
+            if(autoLoopStarted) { // Only allow clicking after opening
+                fireworks.push(new Firework(e.clientX, e.clientY));
+            }
+        });
+
+    </script>
+</body>
+</html>
